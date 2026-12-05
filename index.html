@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Моя игра</title>
+</head>
+<body>
+    <script>
+        document.body.innerHTML = `
+<div style="font-family:sans-serif; max-width:340px; margin:40px auto; text-align:center; padding:20px; border:2px solid #222; border-radius:12px; background:#f9f9f9;">
+  <h2 style="margin:0 0 10px;">Очки: <span id="score">0</span></h2>
+  <p style="color:#555; margin:0 0 20px; font-size:14px;">За клик: <b id="cpc">1</b> | В секунду: <b id="cps">0</b></p>
+  <button id="clickBtn" style="font-size:20px; padding:18px 36px; cursor:pointer; background:#ff9800; color:#fff; border:none; border-radius:8px; font-weight:bold; box-shadow:0 4px #e68900;">КЛИК!</button>
+  <hr style="margin:24px 0; border:none; border-top:1px solid #ddd;">
+  <button id="upClick" style="width:100%; padding:10px; margin-bottom:10px; cursor:pointer; border-radius:6px; border:1px solid #ccc; background:#fff;">+1 к силе клика (Цена: <span id="costClick">10</span>)</button>
+  <button id="upAuto" style="width:100%; padding:10px; cursor:pointer; border-radius:6px; border:1px solid #ccc; background:#fff;">+1 автоклик/сек (Цена: <span id="costAuto">25</span>)</button>
+</div>`;
+
+let score = 0, cpc = 1, cps = 0, costClick = 10, costAuto = 25;
+const $ = id => document.getElementById(id);
+const upd = () => {
+  $('score').textContent = Math.floor(score);
+  $('cpc').textContent = cpc;
+  $('cps').textContent = cps;
+  $('costClick').textContent = costClick;
+  $('costAuto').textContent = costAuto;
+};
+
+$('clickBtn').onclick = () => { score += cpc; upd(); };
+$('upClick').onclick = () => { if (score >= costClick) { score -= costClick; cpc++; costClick = Math.floor(costClick * 1.5); upd(); } };
+$('upAuto').onclick = () => { if (score >= costAuto) { score -= costAuto; cps++; costAuto = Math.floor(costAuto * 1.6); upd(); } };
+
+setInterval(() => { if (cps > 0) { score += cps / 10; upd(); } }, 100);
+    </script>
+</body>
+</html>
